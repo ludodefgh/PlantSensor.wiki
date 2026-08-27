@@ -113,7 +113,7 @@ Sensibilité de la certif selon le volume (exemple à $5000/$10000, hypothétiqu
 |---|---|---|
 | 2026-08-26 | Host PCB (estimé) + breakout (estimé, **sans PCB fab du breakout — sous-estimé**) + DIP switch retiré | ~$19.87 → ~$19.06 |
 | 2026-08-26 | Host PCB (réel, 5 cartes, ENIG) + breakout (réel, 6-10 unités) | **~$27-31/capteur** |
-| 2026-08-27 | Host PCB ($18.30, 10 cartes, panier composants complet) + breakout ($12.11, 10 unités) + SHT40 ($3.58) — hors boîtier | **~$34.00/capteur** |
+| 2026-08-27 | Host PCB ($18.30, 10 cartes, panier composants complet) + breakout ($12.11, 10 unités) + SHT40 ($3.58) — hors boîtier | **~$34.00/capteur** (dont ~$10.00/capteur de port connu → **~$24.00/capteur hors port**) |
 
 Le saut de ~$19 à ~$27-31 vient entièrement du fait que l'estimation précédente du breakout oubliait PCB+stencil+shipping (non chiffrés à l'époque) — pas d'un vrai changement de design. Le chiffre du 2026-08-27 resserre la fourchette précédente en remplaçant les estimations composants restantes par des devis réels (panier LCSC complet à 10 cartes pour le host PCB, prix réel SHT40) — toujours hors boîtier, connecteurs J1/J2 et pile CR2032 (déjà comptés séparément au §1).
 
