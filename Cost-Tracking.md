@@ -28,9 +28,21 @@ Hors panier (à sourcer séparément) :
 
 **Retenu : ENIG, sans edge plating** — le fin-pitch de `U2`/`U3` justifie l'ENIG, l'edge plating coûte +162% pour un problème déjà couvert par du conformal coating manuel (quasi gratuit, prévu au post-traitement).
 
-### Total host PCB (5 cartes)
+⚠️ Le tableau ci-dessus (5 pcs) ne compte que le PCB — pas de stencil, pas de shipping.
 
-**≈ $7.87 (composants) + $6.40 (fab ENIG) + ~$0.80 (connecteurs/pile) ≈ $15.07/carte**
+### Devis réel complet, 10 pcs + stencil (2026-08-27)
+
+| | Coût |
+|---|---|
+| Merchandise (PCB + stencil, ENIG) | $41.89 |
+| Shipping | $30.27 |
+| **Grand Total** | **$72.16** → **$7.22/carte** |
+
+⚠️ **Le shipping représente 72% du merchandise** — même constat que pour le breakout (§2, 68%). Motif qui se confirme : à ce volume, grouper les commandes (PCB host + breakout + autre besoin futur dans le même envoi) amortirait très fortement ce poste plutôt que de payer le port à chaque commande séparée.
+
+### Total host PCB (10 cartes, devis complet)
+
+**≈ $7.87×2 estimé composants (à revérifier pour 10, voir §1) + $7.22 (fab+stencil+port ENIG) + ~$0.80 (connecteurs/pile) — à recalculer une fois le panier composants complété pour 10 cartes précises (cf. §1, actuellement complété seulement pour 5).**
 
 ## 2. Breakout AN54LQ-15 (2026-08-26, achats réels)
 
