@@ -2,17 +2,30 @@
 
 Doc vivant. Chaque section se met à jour au fil des vrais prix vérifiés (panier LCSC réel, devis fab, devis fournisseurs) plutôt que des estimations. Dater chaque mise à jour.
 
+## ⚠️ Observation transversale : le shipping domine, pas les composants
+
+Confirmé sur **3 commandes séparées** maintenant — à chaque fois le port dépasse ou approche le coût des biens eux-mêmes :
+
+| Commande | Biens | Shipping | % du port |
+|---|---|---|---|
+| Breakout PCB+stencil (10 pcs) | $13.49 | $29.37 | 68% |
+| Host PCB+stencil (10 pcs) | $41.89 | $30.27 | 72% |
+| SHT40 (10 pcs) | $15.84 | $20.00 | **126%** |
+
+Le vrai levier de réduction de coût à ce stade n'est pas d'optimiser encore le BOM composant par composant — c'est de **grouper les commandes** (même fournisseur, même envoi) plutôt que de les passer séparément au fil des besoins.
+
 ## 1. Host PCB (`hardware/myco-mini-host-pcb/`)
 
 Source de vérité pour la BOM : `hardware/myco-mini-host-pcb/bom_jlcpcb.csv`.
 
-### Composants (2026-08-26, panier LCSC réel, complété pour 5 cartes)
+### Composants (panier LCSC réel, complété pour 10 cartes)
 
 | | Coût |
 |---|---|
-| Total panier tel quel (couvre 3 cartes, goulot = AO3401A) | $38.86 |
-| Complément pour 5 cartes pile (+5× AO3401A) | +$0.49 |
-| **Total composants pour 5 cartes** | **$39.35** → **$7.87/carte** |
+| Panier initial (couvre 3 cartes, goulot = AO3401A) — 2026-08-26 | $38.86 |
+| Complément pour 5 cartes pile (+5× AO3401A) — 2026-08-26 | +$0.49 |
+| Commande complémentaire, reste des passifs pour compléter à 10 cartes — 2026-08-27 (merchandise $53.42 + shipping $12.63 − remise $2.64) | +$63.41 |
+| **Total composants pour 10 cartes** | **$102.76** → **$10.28/carte** |
 
 Hors panier (à sourcer séparément) :
 - `J1`/`J2` connecteurs 1×17 — estimé ~$0.40/carte
@@ -42,7 +55,12 @@ Hors panier (à sourcer séparément) :
 
 ### Total host PCB (10 cartes, devis complet)
 
-**≈ $7.87×2 estimé composants (à revérifier pour 10, voir §1) + $7.22 (fab+stencil+port ENIG) + ~$0.80 (connecteurs/pile) — à recalculer une fois le panier composants complété pour 10 cartes précises (cf. §1, actuellement complété seulement pour 5).**
+| Poste | $/carte |
+|---|---|
+| Composants (panier LCSC complet, §1 ci-dessus) | $10.28 |
+| Fab + stencil + port ENIG (§ ci-dessus) | $7.22 |
+| Connecteurs J1/J2 + pile CR2032 (estimé) | ~$0.80 |
+| **Total** | **≈ $18.30/carte** |
 
 ## 2. Breakout AN54LQ-15 (2026-08-26, achats réels)
 
@@ -71,7 +89,7 @@ Hors panier (à sourcer séparément) :
 
 | | Statut |
 |---|---|
-| SHT40-AD1B-R2 (sourcé hors BOM JLCPCB, probablement Digikey) | **$1.60/u** ($16/10, vérifié 2026-08-26) — remplace l'estimation $1.79 utilisée dans la BOM |
+| SHT40-AD1B-R2 (sourcé hors BOM JLCPCB, probablement Digikey) | Subtotal $15.84 + shipping $20.00 = **$35.84 pour 10 → $3.58/u** (vérifié 2026-08-27) — remplace le $1.60/u (subtotal seul, sans port) et l'estimation $1.79 encore antérieure utilisée dans la BOM |
 | Boîtier (issue [#13](https://github.com/ludodefgh/PlantSensor/issues/13), Fusion 360/PETG) | pas chiffré |
 
 ## 4. Overhead business (coûts fixes à amortir, pas par-unité intrinsèquement)
@@ -95,7 +113,8 @@ Sensibilité de la certif selon le volume (exemple à $5000/$10000, hypothétiqu
 |---|---|---|
 | 2026-08-26 | Host PCB (estimé) + breakout (estimé, **sans PCB fab du breakout — sous-estimé**) + DIP switch retiré | ~$19.87 → ~$19.06 |
 | 2026-08-26 | Host PCB (réel, 5 cartes, ENIG) + breakout (réel, 6-10 unités) | **~$27-31/capteur** |
+| 2026-08-27 | Host PCB ($18.30, 10 cartes, panier composants complet) + breakout ($12.11, 10 unités) + SHT40 ($3.58) — hors boîtier | **~$34.00/capteur** |
 
-Le saut de ~$19 à ~$27-31 vient entièrement du fait que l'estimation précédente du breakout oubliait PCB+stencil+shipping (non chiffrés à l'époque) — pas d'un vrai changement de design.
+Le saut de ~$19 à ~$27-31 vient entièrement du fait que l'estimation précédente du breakout oubliait PCB+stencil+shipping (non chiffrés à l'époque) — pas d'un vrai changement de design. Le chiffre du 2026-08-27 resserre la fourchette précédente en remplaçant les estimations composants restantes par des devis réels (panier LCSC complet à 10 cartes pour le host PCB, prix réel SHT40) — toujours hors boîtier, connecteurs J1/J2 et pile CR2032 (déjà comptés séparément au §1).
 
 **Hardware direct seul ne dit pas grand-chose sur le prix de vente viable** — règle générale hardware : prix de vente ≈ 3-5× coût matériel direct pour couvrir boîtier/assemblage/SAV/marge, *avant même* d'amortir la certification (§4). Repère à garder : sous ~$60-90 de prix de vente, la structure de coût actuelle ne laisse pas de marge réelle pour un vrai produit commercialisé (cf. discussion 2026-08-26) — reste viable comme projet à prix coûtant pour la communauté si c'est l'objectif visé.
