@@ -32,13 +32,28 @@ Hors panier (à sourcer séparément) :
 
 **≈ $7.87 (composants) + $6.40 (fab ENIG) + ~$0.80 (connecteurs/pile) ≈ $15.07/carte**
 
-## 2. Breakout AN54LQ-15
+## 2. Breakout AN54LQ-15 (2026-08-26, achats réels)
 
-*(à compléter — l'utilisateur va fournir les prix précis)*
+| Poste | Coût |
+|---|---|
+| PCB JLCPCB (10 pcs) | $6.40 |
+| Stencil | $7.09 |
+| Shipping JLCPCB | $29.37 |
+| Composants passifs LCSC (`C2,C3,C10,L1,R1,Y1,Reset1,J1,J4,J5` — qtés 20-100) | $10.67 |
+| Shipping LCSC | $7.52 |
+| **Sous-total fixe (lot)** | **$61.05** |
+| Module `AN54LQ-15` ×6 (eBay) | $36.00 → **$6.00/u** |
 
-- Module `AN54LQ-15` (Raytac) : $4.10/u à Digikey qté 1, pas de palier volume visible sur leur fiche — **devis volume à demander directement à Raytac** avant de trancher sur un design bare-chip
-- Passifs environnants (`C2,C3,C10,L1,R1,Y1,Reset1,J1,J4,J5`, cf. `NRF54L_breakout/review/bom.csv`) : estimé ~$0.70/u, **pas encore vérifié LCSC**
-- Fab PCB du breakout : **pas encore devisée**
+⚠️ **Goulot : seulement 6 modules achetés pour 10 PCBs.** Même schéma que pour le host PCB (AO3401A) mais ici le complément n'est pas anodin — $6/module, pas quelques cents.
+
+⚠️ **eBay plus cher que Digikey ici** : $6.00/u vs $4.10/u à l'unité chez Digikey (§1 du projet). À revérifier avant de racheter les 4 modules manquants — eBay n'était pas l'option la moins chère cette fois.
+
+⚠️ **Le shipping JLCPCB domine la facture** : $29.37 de port pour $13.49 de PCB+stencil (68% du sous-total JLCPCB). Grouper une prochaine commande amortirait fortement ce poste.
+
+| Breakouts construits | Total | $/breakout |
+|---|---|---|
+| 6 (avec ce qui est acheté) | $97.05 | $16.18 |
+| 10 (si 4 modules de plus achetés) | $121.05 | $12.11 |
 
 ## 3. Autres composants matériels
 
@@ -66,7 +81,9 @@ Sensibilité de la certif selon le volume (exemple à $5000/$10000, hypothétiqu
 
 | Date | Composition | Total |
 |---|---|---|
-| 2026-08-26 | Host PCB (estimé) + breakout (estimé) + DIP switch retiré | ~$19.87 → ~$19.06 |
-| 2026-08-26 | Host PCB (prix réels LCSC, 5 cartes, ENIG) + breakout (estimé) + SHT40 réel | à recalculer avec panier complet |
+| 2026-08-26 | Host PCB (estimé) + breakout (estimé, **sans PCB fab du breakout — sous-estimé**) + DIP switch retiré | ~$19.87 → ~$19.06 |
+| 2026-08-26 | Host PCB (réel, 5 cartes, ENIG) + breakout (réel, 6-10 unités) | **~$27-31/capteur** |
+
+Le saut de ~$19 à ~$27-31 vient entièrement du fait que l'estimation précédente du breakout oubliait PCB+stencil+shipping (non chiffrés à l'époque) — pas d'un vrai changement de design.
 
 **Hardware direct seul ne dit pas grand-chose sur le prix de vente viable** — règle générale hardware : prix de vente ≈ 3-5× coût matériel direct pour couvrir boîtier/assemblage/SAV/marge, *avant même* d'amortir la certification (§4). Repère à garder : sous ~$60-90 de prix de vente, la structure de coût actuelle ne laisse pas de marge réelle pour un vrai produit commercialisé (cf. discussion 2026-08-26) — reste viable comme projet à prix coûtant pour la communauté si c'est l'objectif visé.
